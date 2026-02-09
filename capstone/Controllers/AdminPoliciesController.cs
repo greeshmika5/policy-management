@@ -2,13 +2,15 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using capstone.Services;
 using capstone.Entities;
-
+using capstone.Filters;
 namespace capstone.Controllers
 {
     // admin only - add policy, update policy, turn on/off
     [ApiController]
     [Route("api/admin/policies")]
     [Authorize(Roles = "Admin")]
+    [ServiceFilter(typeof(GlobalResponseFilter))]
+    [ServiceFilter(typeof(ResponseTimeFilter))]
     public class AdminPoliciesController : ControllerBase
     {
         private readonly IPolicyService _policyService;

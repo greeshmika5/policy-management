@@ -2,13 +2,15 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using capstone.Services;
-
+using capstone.Filters;
 namespace capstone.Controllers
 {
     // admin only - view enrollments and approve or reject
     [ApiController]
     [Route("api/admin/enrollments")]
     [Authorize(Roles = "Admin")]
+    [ServiceFilter(typeof(GlobalResponseFilter))]
+    [ServiceFilter(typeof(ResponseTimeFilter))]
     public class AdminEnrollmentsController : ControllerBase
     {
         private readonly IEnrollmentService _enrollmentService;
